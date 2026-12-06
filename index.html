@@ -33,8 +33,8 @@ h2{margin:30px 0 2px;font:900 23px Heebo,sans-serif;letter-spacing:3px;padding-b
 .btn{display:block;width:100%;border:0;border-radius:0;background:var(--red);color:#fff;font:700 17px Heebo,sans-serif;letter-spacing:1px;padding:15px;text-align:center;text-decoration:none}
 .btn.sec{background:transparent;color:#111;border:1.5px solid #111;margin-top:8px}
 .btn[disabled]{opacity:.5}
-#ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));display:none}
-#ov h3{margin:0 0 10px;font:900 24px Heebo,sans-serif;letter-spacing:2px;border-bottom:1.5px solid #111;padding-bottom:8px}
+#ov,#bd{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));display:none}
+#ov h3,#bd h3{margin:0 0 10px;font:900 24px Heebo,sans-serif;letter-spacing:2px;border-bottom:1.5px solid #111;padding-bottom:8px}
 label{display:block;margin:14px 0 4px;font-size:13px;letter-spacing:1px;color:var(--mut)}
 input,textarea{width:100%;padding:12px;border-radius:0;border:1.5px solid #111;background:#fff;color:#111;font:inherit;font-size:16px}
 .row{display:flex;gap:8px}.row>*{flex:1}
@@ -49,6 +49,12 @@ input,textarea{width:100%;padding:12px;border-radius:0;border:1.5px solid #111;b
 .num{font:500 26px Oswald,sans-serif;text-align:center;letter-spacing:3px;direction:ltr;margin:4px 0}
 .note{color:var(--mut);font-size:13.5px;line-height:1.5;margin:10px 0}
 .hide{display:none}
+#bd{z-index:30}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 13px;border:1.5px solid #111;border-radius:0;background:transparent;color:#111;font:inherit;font-size:14px}
+.chip.on{background:#111;color:#fff}
+.chip[disabled]{opacity:.3}
+.rm{background:none;border:0;color:var(--red);font:inherit;text-decoration:underline;padding:0 4px}
 </style>
 </head>
 <body>
@@ -91,6 +97,7 @@ input,textarea{width:100%;padding:12px;border-radius:0;border:1.5px solid #111;b
  </div>
 </div>
 
+<div id="bd"></div>
 <script>
 var WA="972523612023", BIT="0523612023", FEE=30;
 var MENU=[
@@ -111,11 +118,11 @@ var MENU=[
 ["ניגירי (2 יח׳)",[
 ["n1","ניגירי אבוקדו","אורז סושי עם פרוסות אבוקדו",20],
 ["n2","ניגירי סלמון","אורז סושי עם פרוסת סלמון טרי",23],
-["n3","ניגירי טונה","אורז סושי עם פרוסת טונה אדומה",25]]],
+["n3","ניגירי טונה","אורז סושי עם פרוסת טונה אדומה",25],
+["n4","תוספת צריבה","צריבה לניגירי (ציינו בהערות)",3]]],
 ["פוקי בול והרכבה אישית",[
-["p1","קערת סושי / פוקי בול","אורז סושי, מלפפון, גזר, אבוקדו, בצל ירוק, שומשום, פנקו ורטבים. חלבון לבחירה: סלמון טרי / טונה אדומה / דניס / טופו / טמאגו (ציינו בהערות)",56],
-["p2","רול בהרכבה אישית – צמחוני (8 יח׳)","ציינו בהערות את המרכיבים",38],
-["p3","רול בהרכבה אישית – עם דג (8 יח׳)","ציינו בהערות את המרכיבים",44]]],
+["p1","קערת סושי / פוקי בול","בסיס: אורז סושי, מלפפון, גזר, אבוקדו, בצל ירוק, שומשום, פנקו ורטבים בצד. חלבון לבחירה: סלמון טרי / טונה אדומה / דניס / טופו / טמאגו. לחצו + להתאמה אישית",56],
+["p2","רול בהרכבה אישית (8 יח׳)","בחרו צמחוני או עם דג והרכיבו בעצמכם",38]]],
 ["קומבינציות ומגשי אירוח",[
 ["t1","קומבינציית יחיד (16 יח׳)","4 סלמון אבוקדו, 4 ספייסי טונה, 8 קראנץ׳ סלמון אפוי",78],
 ["t2","קומבינציית דייט (32 יח׳)","8 סלמון אבורי, 8 ספייסי טונה, 8 בטטה קראנץ׳, 8 ספייסי קראנץ׳ מטוגן",156],
@@ -126,9 +133,9 @@ var MENU=[
 ["x1","אדממה עם מלח גס ולימון","",24],
 ["x2","קערת אורז","",15],
 ["x3","חמוצים אסייתים","",10],
-["x4","רוטב נוסף","סויה, טריאקי, ספייסי מיונז או וואסבי (ציינו בהערות)",3],
-["d1","שתייה","קולה, קולה זירו, פאנטה, ספרייט, מים מינרליים, סודה (ציינו בהערות)",10],
-["d2","שתייה פרימיום","מיץ ענבים, עמזם, מים עבים, מים תפוח, נסטי, ענבים, תפודים, תות בננה (ציינו בהערות)",12]]]
+["x4","רוטב נוסף","רטבים כלולים בהזמנה. תוספת רוטב: סויה, טריאקי, ספייסי מיונז או וואסבי (ציינו בהערות)",3],
+["d1","פחיות שתייה","קולה, קולה זירו, פאנטה, ספרייט, מים מינרליים, סודה (ציינו בהערות)",10],
+["d2","בקבוקי שתייה","מים ענבים, מים תפוח, ענבים, נסטי, תפוזים (ציינו בהערות)",12]]]
 ];
 var cart={},mode="del",pay="bit",orderNo="";
 var $=function(i){return document.getElementById(i)};
@@ -141,20 +148,101 @@ function build(){
   h+='<section><h2 id="c'+i+'">'+c[0]+'</h2>';
   c[1].forEach(function(x){
    items[x[0]]=x;
-   h+='<div class="it"><div class="t"><div class="hd"><b>'+x[1]+'</b><span class="pr">'+x[3]+' ₪</span></div>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div><div class="q" id="q_'+x[0]+'"></div></div>';
+   h+='<div class="it"><div class="t"><div class="hd"><b>'+x[1]+'</b><span class="pr">'+(B[x[0]]?'מ-':'')+x[3]+' ₪</span></div>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div><div class="q" id="q_'+x[0]+'"></div></div>';
   });
   h+='</section>';
  });
  $("nav").innerHTML=n;$("menu").innerHTML=h;
  Object.keys(items).forEach(draw);
 }
-function draw(id){
- var q=cart[id]||0,el=$("q_"+id);
- el.innerHTML=q?'<button onclick="chg(\''+id+'\',1)">+</button><span>'+q+'</span><button onclick="chg(\''+id+'\',-1)">−</button>':'<button class="add" onclick="chg(\''+id+'\',1)">+</button>';
-}
 function chg(id,d){
  cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
  draw(id);upd();
+}
+var B={
+p1:{n:"קערת סושי / פוקי בול",b:56,g:[
+{k:"חלבון",m:0,r:1,o:["סלמון טרי","טונה אדומה","דניס","טופו","טמאגו"]},
+{k:"מה להכניס בקערה (כלול במחיר)",m:1,d:1,o:["מלפפון","גזר","אבוקדו","בצל ירוק","שומשום","פנקו"]},
+{k:"רטבים בצד (כלולים)",m:1,o:["סויה","טריאקי","ספייסי מיונז","וואסבי"]},
+{k:"תוספות בתשלום (12 ₪ לכל אחת)",m:1,x:12,o:["דג","סלמון צרוב","אבוקדו מעל"]}]},
+p2:{n:"רול בהרכבה אישית (8 יח׳)",b:0,g:[
+{k:"סוג הרול",m:0,r:1,p:[38,44],o:["צמחוני – 38 ₪","עם דג – 44 ₪"]},
+{k:"מה בפנים (כלול במחיר)",m:1,f:5,o:["מלפפון","גזר","אבוקדו","בטטה","טופו","סלמון טרי","טונה אדומה","דניס","סלמון אפוי"]},
+{k:"ציפוי (כלול במחיר)",m:1,o:["שומשום","שבבי טמפורה","פנקו פריך","עירית","שבבי בטטה"]},
+{k:"רטבים (כלולים)",m:1,o:["טריאקי","ספייסי מיונז","סויה","וואסבי"]},
+{k:"תוספות בתשלום (12 ₪ לכל אחת)",m:1,x:12,o:["דג","סלמון צרוב","אבוקדו מעל"]}]}
+};
+var cur="",st={},seq=0;
+function draw(id){
+ var el=$("q_"+id);
+ if(B[id]){var c=0;for(var k in cart)if(k.indexOf(id+"_")===0)c+=cart[k];el.innerHTML=(c?'<span>'+c+'</span>':'')+'<button class="add" onclick="bdOpen(\''+id+'\')">+</button>';return}
+ var q=cart[id]||0;
+ el.innerHTML=q?'<button onclick="chg(\''+id+'\',1)">+</button><span>'+q+'</span><button onclick="chg(\''+id+'\',-1)">−</button>':'<button class="add" onclick="chg(\''+id+'\',1)">+</button>';
+}
+function bp(){var c=B[cur],p=c.b;c.g.forEach(function(g,i){var s=st[i];if(g.p&&s>-1)p+=g.p[s];if(g.x)p+=g.x*s.length});return p}
+function bdOpen(id){cur=id;st={};B[id].g.forEach(function(g,i){st[i]=g.m?(g.d?g.o.map(function(_,j){return j}):[]):-1});bdRender();$("bd").style.display="block";$("bd").scrollTop=0}
+function bdClose(){$("bd").style.display="none"}
+function bdRender(){
+ var c=B[cur],h='<h3>'+c.n+'</h3>';
+ c.g.forEach(function(g,i){
+  h+='<label>'+g.k+(g.r?' *':'')+'</label><div class="chips">';
+  g.o.forEach(function(o,j){
+   var on=g.m?st[i].indexOf(j)>-1:st[i]===j,dis=g.f!=null&&j>=g.f&&st[0]!==1;
+   h+='<button class="chip'+(on?' on':'')+'"'+(dis?' disabled':'')+' onclick="pick('+i+','+j+')">'+o+'</button>';
+  });
+  h+='</div>';
+ });
+ h+='<div class="err" id="bderr"></div><button class="btn" id="bdAdd">הוספה להזמנה · '+bp()+' ₪</button><button class="btn sec" onclick="bdClose()">ביטול</button>';
+ $("bd").innerHTML=h;$("bdAdd").onclick=bdAdd;
+}
+function pick(i,j){
+ var g=B[cur].g[i];
+ if(g.m){var a=st[i],x=a.indexOf(j);if(x>-1)a.splice(x,1);else a.push(j)}else st[i]=j;
+ if(cur==="p2"&&i===0&&j===0)st[1]=st[1].filter(function(v){return v<5});
+ bdRender();
+}
+function bdAdd(){
+ var c=B[cur],d=[],i,g,s;
+ for(i=0;i<c.g.length;i++){
+  g=c.g[i];s=st[i];
+  if(g.r&&s<0){$("bderr").textContent="נא לבחור: "+g.k;return}
+  if(g.m){if(s.length)d.push(g.k.replace(/ \(.*\)/,"")+": "+s.map(function(j){return g.o[j]}).join(", "))}
+  else d.push(g.k+": "+g.o[s]);
+ }
+ var nm=cur==="p2"?"רול בהרכבה אישית – "+(st[0]?"עם דג":"צמחוני")+" (8 יח׳)":c.n;
+ var key=cur+"_"+(++seq);
+ items[key]=[key,nm,"",bp(),d.join(" | ")];cart[key]=1;
+ bdClose();draw(cur);upd();
+}
+function rm(k){
+ delete cart[k];draw(k.split("_")[0]);upd();
+ if(!cnt())$("ov").style.display="none";else lines();
+}
+function lines(){
+ var h="";
+ for(var k in cart){
+  h+='<div><span>'+cart[k]+'× '+items[k][1]+'</span><span>'+items[k][3]*cart[k]+' ₪</span></div>';
+  if(items[k][4])h+='<div style="display:block;color:var(--mut);font-size:12px;line-height:1.4">'+esc(items[k][4])+' <button class="rm" onclick="rm(\''+k+'\')">הסר</button></div>';
+ }
+ if(mode==="del")h+='<div><span>משלוח</span><span>'+FEE+' ₪</span></div>';
+ h+='<div class="tot"><span>סה״כ</span><span>'+total()+' ₪</span></div>';
+ h+='<div style="color:var(--mut);font-size:13px;display:block;padding-top:6px">זמן הספקה משוער: '+eta()+'</div>';
+ $("lines").innerHTML=h;
+}
+function msg(){
+ var t="🍣 *הזמנה חדשה #"+orderNo+"*\n\n";
+ t+="👤 שם: "+$("name").value.trim()+"\n📞 טלפון: "+$("phone").value.trim()+"\n";
+ if(mode==="del")t+="🚚 משלוח לכתובת: "+$("street").value.trim()+" "+$("house").value.trim()+(($("apt").value.trim())?", דירה/קומה "+$("apt").value.trim():"")+", נתיבות\n";
+ else t+="🏪 איסוף עצמי\n";
+ t+="\n🛒 *ההזמנה:*\n";
+ for(var k in cart){t+="• "+cart[k]+"× "+items[k][1]+" – "+items[k][3]*cart[k]+" ₪\n";if(items[k][4])t+="   ↳ "+items[k][4]+"\n"}
+ if(mode==="del")t+="• משלוח – "+FEE+" ₪\n";
+ var n=$("notes").value.trim();
+ if(n)t+="\n💬 הערות: "+n+"\n";
+ t+="\n💰 *סה״כ: "+total()+" ₪*\n";
+ t+=pay==="bit"?"💳 תשלום: ביט (הלקוח מצהיר ששילם – נא לאמת)\n":"💵 תשלום: מזומן במסירה\n";
+ t+="⏱ זמן הספקה משוער: "+eta();
+ return t;
 }
 function sub(){var s=0;for(var k in cart)s+=items[k][3]*cart[k];return s}
 function cnt(){var s=0;for(var k in cart)s+=cart[k];return s}
@@ -166,32 +254,9 @@ function upd(){
 }
 function hasTray(){return Object.keys(cart).some(function(k){return k.charAt(0)==="t"&&(k==="t3"||k==="t4"||k==="t5")})}
 function eta(){return hasTray()?"שעה עד שעה וחצי":"40 דקות עד שעה"}
-function lines(){
- var h="";
- for(var k in cart)h+='<div><span>'+cart[k]+'× '+items[k][1]+'</span><span>'+items[k][3]*cart[k]+' ₪</span></div>';
- if(mode==="del")h+='<div><span>משלוח</span><span>'+FEE+' ₪</span></div>';
- h+='<div class="tot"><span>סה״כ</span><span>'+total()+' ₪</span></div>';
- h+='<div style="color:var(--mut);font-size:13px;display:block;padding-top:6px">זמן הספקה משוער: '+eta()+'</div>';
- $("lines").innerHTML=h;
-}
 function open_(){$("ov").style.display="block";$("s1").classList.remove("hide");$("s2").classList.add("hide");lines();window.scrollTo(0,0);$("ov").scrollTop=0}
 function setMode(m){mode=m;$("mDel").className=m==="del"?"on":"";$("mPick").className=m==="pick"?"on":"";$("addr").style.display=m==="del"?"block":"none";lines()}
 function setPay(p){pay=p;$("pBit").className=p==="bit"?"on":"";$("pCash").className=p==="cash"?"on":"";$("go").textContent=p==="bit"?"המשך לתשלום בביט":"שלח הזמנה בוואטסאפ (מזומן)"}
-function msg(){
- var t="🍣 *הזמנה חדשה #"+orderNo+"*\n\n";
- t+="👤 שם: "+$("name").value.trim()+"\n📞 טלפון: "+$("phone").value.trim()+"\n";
- if(mode==="del")t+="🚚 משלוח לכתובת: "+$("street").value.trim()+" "+$("house").value.trim()+(($("apt").value.trim())?", דירה/קומה "+$("apt").value.trim():"")+", נתיבות\n";
- else t+="🏪 איסוף עצמי\n";
- t+="\n🛒 *ההזמנה:*\n";
- for(var k in cart)t+="• "+cart[k]+"× "+items[k][1]+" – "+items[k][3]*cart[k]+" ₪\n";
- if(mode==="del")t+="• משלוח – "+FEE+" ₪\n";
- var n=$("notes").value.trim();
- if(n)t+="\n💬 הערות: "+n+"\n";
- t+="\n💰 *סה״כ: "+total()+" ₪*\n";
- t+=pay==="bit"?"💳 תשלום: ביט (הלקוח מצהיר ששילם – נא לאמת)\n":"💵 תשלום: מזומן במסירה\n";
- t+="⏱ זמן הספקה משוער: "+eta();
- return t;
-}
 function sendWA(){window.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg())}
 function validate(){
  var e="",ph=$("phone").value.replace(/[\s-]/g,"");
